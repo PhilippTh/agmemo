@@ -69,7 +69,7 @@ Or copy `skills/agmemo/` into `.claude/skills/`, `.opencode/skills/`, or your ha
 The CLI is **designed primarily to be called by the agent** (via `SKILL.md`, with `--json` output and proper non-zero exit codes) so it never has to hand-edit raw Markdown files when reading or recording memory. It runs headlessly with zero network calls and zero LLM calls — no Obsidian desktop app required.
 
 ```bash
-uv tool install .   # puts `agmemo` on PATH for your agent
+uv tool install agmemo   # or: pipx install agmemo
 ```
 
 **Called by the agent during normal sessions:**

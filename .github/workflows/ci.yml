@@ -4,9 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
+  workflow_call:
 
 jobs:
-  check:
+  lint:
+    name: Lint & Format
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,6 +17,25 @@ jobs:
       - run: uv sync --dev
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+
+  typecheck:
+    name: Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --dev
       - run: uv run mypy agmemo
-      - run: uv run pytest --cov=agmemo
+
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --dev --python ${{ matrix.python-version }}
+      - run: uv run pytest --cov=agmemo --cov-report=term-missing
       - run: uv run python evals/run_eval.py --mode offline
