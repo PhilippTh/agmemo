@@ -5,7 +5,7 @@
 .callout[data-callout="agent"] {
   --callout-color: 217, 119, 6; /* warm amber: clearly unverified without screaming error */
   --callout-icon: lucide-bot;
-  border-left: 3px dashed rgba(var(--callout-color), 0.75);
+  border: 3px dashed rgba(var(--callout-color), 0.75);
   background-color: rgba(var(--callout-color), 0.06);
 }
 

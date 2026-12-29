@@ -25,24 +25,14 @@ Every note mixes two strictly separated layers:
 - **Plain Markdown** = human-verified ground truth (**immutable to agents**).
 - **`> [!agent] YYYY-MM-DD · <source>` callouts** = unverified agent claims awaiting review.
 
-```markdown
----
-agent_review: true
-updated: 2026-12-29
----
-# Q1 Launch Plan
-
-Production cutover is scheduled for 2027-01-15.
-
-> [!agent] 2026-12-29 · email from Alex Rivera, "Launch schedule", 2026-12-28
-> Possible conflict: Alex proposed moving cutover to 2027-01-29 pending security sign-off.
-```
+![Example agmemo note rendered in Obsidian showing plain human-verified prose alongside dashed amber [!agent] callouts for a possible conflict and a superseded decision](docs/assets/example-note.png)
+*Example note rendered in Obsidian with `presets/obsidian/agmemo.css`: plain human-verified prose alongside dashed amber `[!agent]` callouts flagging a possible conflict and recording a superseded decision (`Was: ...`).*
 
 - **You (the human)** just read and edit your Markdown notes as usual (in Obsidian, VS Code, or any text editor). Unwrap a callout to approve it; delete it to reject it.
 - **Your AI agent** reads `skills/agmemo/SKILL.md` and is the primary user of the `agmemo` CLI — using it to search, read, append, and update `[!agent]` blocks deterministically instead of making fragile raw edits to your Markdown files.
 - **Hard guardrails, zero LLM calls:** `agmemo guard` diffs verified prose before/after and exits non-zero if a single character of human-verified text changed.
 
-See my **[Inline Provenance Spec (v0.1)](docs/spec.md)** for more information.
+See my **[Inline Provenance Spec](docs/spec.md)** for more information.
 
 ## Design Rationale & Specification
 

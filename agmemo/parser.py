@@ -101,7 +101,10 @@ def _split_frontmatter(lines: list[str]) -> tuple[dict[str, Any], str | None, in
     for idx in range(1, len(lines)):
         if lines[idx].strip() in {"---", "..."}:
             raw = "\n".join(lines[1:idx])
-            loaded = yaml.safe_load(raw)
+            try:
+                loaded = yaml.safe_load(raw)
+            except yaml.YAMLError:
+                loaded = {}
             data = loaded if isinstance(loaded, dict) else {}
             return data, raw, idx + 1
 

@@ -79,6 +79,15 @@ def test_has_unwrapped_prose_allows_headings_and_flags_body() -> None:
     assert offenders[0][1] == "Unwrapped fact."
 
 
+def test_parse_note_tolerates_obsidian_template_frontmatter() -> None:
+    template = "---\ntags:\ncreated: {{ date }}\n---\n# Template\n\nBody.\n"
+    parsed = parse_note(template)
+    assert parsed.frontmatter == {}
+    assert parsed.frontmatter_end_line == 4
+    assert len(parsed.verified_blocks) == 1
+    assert parsed.verified_blocks[0].text == "# Template\n\nBody."
+
+
 def test_format_callout_and_update_frontmatter() -> None:
     formatted = format_callout("Date moved.", "meeting Sync", date="2026-12-29", kind="superseded")
     assert formatted == "> [!agent] 2026-12-29 · meeting Sync\n> Possibly superseded: Date moved."
