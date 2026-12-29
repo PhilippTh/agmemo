@@ -49,7 +49,7 @@ See my **[Inline Provenance Spec (v0.1)](docs/spec.md)** for more information.
 Every mechanism in `agmemo` is deliberately minimal and tied to published empirical findings rather than ad-hoc prompting:
 
 - **[`docs/design-rationale.md`](docs/design-rationale.md) — Literature Grounding & Tradeoffs:** Detailed walkthrough of the 2026 agent-memory research behind each decision — filesystem erosion & tool-harness leverage (Zhou et al., 2026), memory substrate regimes (Huang et al., NeurIPS 2026), prompt-only vs. runtime provenance enforcement & taint propagation (Motwani, 2026), plain-falsehood poisoning & bounded-occupancy retrieval (Karunanidhi, 2026), provenance-capped belief & LLM-judge variance (Singh, 2026), explicit supersession tracking (Fan et al., AAAI-27), context rot (Treude & Baltes, 2026), and rejected-claim tombstones (Agent Memory Atlas).
-- **[`docs/spec.md`](docs/spec.md) — Inline Provenance Specification (v0.1):** The complete, tool-agnostic Markdown convention — callout grammar, source attribution formats, frontmatter keys, conflict/supersession rules, read precedence, tombstone logging, and the formal immutability invariant checked by `agmemo guard`.
+- **[`docs/spec.md`](docs/spec.md) — Inline Provenance Specification:** The complete, tool-agnostic Markdown convention — callout grammar, source attribution formats, frontmatter keys, conflict/supersession rules, read precedence, tombstone logging, and the formal immutability invariant checked by `agmemo guard`.
 
 ## Setup (Layered Adoption)
 
@@ -112,6 +112,10 @@ uv run pytest
 uv run ruff check .
 uv run mypy agmemo
 ```
+
+## Related
+
+Also make sure to check out **[agpack](https://github.com/PhilippTh/agpack),** my AI tool agnostic agentic assets manager (a great way to istall and update `agmemo`).
 
 ## License
 

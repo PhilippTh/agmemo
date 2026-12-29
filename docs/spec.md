@@ -1,4 +1,4 @@
-# agmemo Inline Provenance Specification (v0.1)
+# agmemo Inline Provenance Specification
 
 A minimal, tool-agnostic convention for human-AI co-authored Markdown memory. Any Markdown editor, git repository, Obsidian vault, or AI coding harness can adopt this specification with zero infrastructure.
 
