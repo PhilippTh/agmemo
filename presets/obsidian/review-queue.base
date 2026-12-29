@@ -1,0 +1,16 @@
+# Obsidian Base showing all notes with unverified [!agent] callouts.
+# Drop into your Obsidian vault to get a live review dashboard.
+filters:
+  and:
+    - 'agent_review == true'
+
+views:
+  - type: table
+    name: Needs Agent Review
+    order:
+      - file.name
+      - updated
+      - tags
+    sort:
+      - property: updated
+        direction: ASC

@@ -1,0 +1,15 @@
+/* Obsidian CSS snippet for agmemo inline provenance callouts.
+ * Copy to <your-vault>/.obsidian/snippets/agmemo.css and enable in Settings -> Appearance.
+ */
+
+.callout[data-callout="agent"] {
+  --callout-color: 217, 119, 6; /* warm amber: clearly unverified without screaming error */
+  --callout-icon: lucide-bot;
+  border-left: 3px dashed rgba(var(--callout-color), 0.75);
+  background-color: rgba(var(--callout-color), 0.06);
+}
+
+.callout[data-callout="agent"] .callout-title {
+  font-size: 0.85em;
+  opacity: 0.85;
+}

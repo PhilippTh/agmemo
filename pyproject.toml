@@ -1,0 +1,112 @@
+[project]
+name = "agmemo"
+dynamic = ["version"]
+description = "Inline provenance for Markdown-based AI agent memory — harness-agnostic skill, deterministic CLI guardrails, and benchmarks"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Philipp Thumfart", email = "philipp@thumfart.eu" },
+]
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.0",
+    "PyYAML>=6.0",
+    "rich>=13.0",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+
+[project.urls]
+Homepage = "https://github.com/PhilippTh/agmemo"
+Repository = "https://github.com/PhilippTh/agmemo"
+
+[project.scripts]
+agmemo = "agmemo.cli:main"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+select = [
+    "E",
+    "F",
+    "W",
+    "C901",
+    "I",
+    "N",
+    "UP",
+    "B",
+    "S",
+    "C4",
+    "SIM",
+    "ARG",
+    "PTH",
+    "RET",
+    "FBT",
+    "PT",
+    "EM",
+    "G",
+    "ISC",
+    "Q",
+]
+ignore = [
+    "S101",
+    "FBT001",
+    "FBT002",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S108", "S603", "S607"]
+"agmemo/guard.py" = ["S603", "S607"]
+"evals/*" = ["S603", "S607"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "agmemo/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agmemo"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "mypy>=1.15",
+    "types-PyYAML>=6.0",
+    "ruff>=0.9",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
