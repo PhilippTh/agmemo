@@ -1,8 +1,14 @@
 # agmemo
 
-**Inline epistemic provenance for Markdown-based AI agent memory.**
+[![PyPI](https://img.shields.io/pypi/v/agmemo)](https://pypi.org/project/agmemo/)
+[![CI](https://github.com/PhilippTh/agmemo/actions/workflows/ci.yml/badge.svg)](https://github.com/PhilippTh/agmemo/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![mypy](https://img.shields.io/badge/type--checked-mypy-blue)](https://mypy-lang.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa)](https://github.com/sponsors/PhilippTh)
 
-A harness-agnostic Agent Skill, a minimal Markdown provenance specification, a zero-LLM deterministic CLI, and a reproducible evaluation suite for co-authoring long-term memory with AI agents without losing ground truth.
+Inline epistemic provenance for Markdown-based AI agent memory. A harness-agnostic Agent Skill, a minimal Markdown provenance specification, a zero-LLM deterministic CLI, and a reproducible evaluation suite for co-authoring long-term memory with AI agents without losing ground truth.
 
 ## Why
 
